@@ -1,0 +1,1734 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Toko Tio Greens — Sayur & Sembako Segar Tanjung Senang</title>
+
+  <!-- Tag Open Graph agar link di WhatsApp tampil sebagai Kartu Bergambar / Logo -->
+  <meta property="og:title" content="Toko Tio Greens — Sayur & Sembako Segar" />
+  <meta property="og:description" content="Segar Setiap Hari, Pilihan Keluarga! Pesan sayur & sembako lengkap di Tanjung Senang, Bandar Lampung. Gratis Ongkir min. Rp100.000." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="logo-tio-greens.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="logo-tio-greens.jpg" />
+
+  <!-- Ikon untuk tab browser & Layar Utama HP (Add to Home Screen) -->
+  <link rel="icon" type="image/jpeg" href="logo-tio-greens.jpg" />
+  <link rel="apple-touch-icon" href="logo-tio-greens.jpg" />
+  <meta name="theme-color" content="#047857" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          colors: {
+            brand: {
+              50: '#ecfdf5',
+              100: '#d1fae5',
+              200: '#a7f3d0',
+              500: '#10b981',
+              600: '#059669',
+              700: '#047857',
+              800: '#065f46',
+              900: '#064e3b'
+            },
+            accent: {
+              50: '#fffbeb',
+              100: '#fef3c7',
+              400: '#fbbf24',
+              500: '#f59e0b',
+              600: '#d97706',
+              700: '#b45309'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    html { scroll-behavior: smooth; }
+  </style>
+</head>
+<body class="bg-brand-50/50 text-slate-800 pb-24 antialiased">
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-[100] hidden px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs sm:text-sm font-semibold shadow-xl"></div>
+
+  <!-- Header -->
+  <header class="sticky top-0 z-30 bg-brand-700 text-white shadow-md">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-2.5">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-accent-500 flex items-center justify-center font-extrabold text-base sm:text-lg shrink-0 shadow">
+          TG
+        </div>
+        <div class="min-w-0">
+          <h1 class="font-extrabold text-sm sm:text-lg leading-tight truncate">Toko Tio Greens</h1>
+          <p class="text-[11px] sm:text-xs text-brand-100 truncate">Sayur Segar & Sembako • Tanjung Senang</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button
+          type="button"
+          onclick="openAdminModal('products')"
+          class="bg-brand-800 hover:bg-brand-900 border border-brand-500/40 text-white text-xs sm:text-sm font-semibold px-3 py-2 rounded-xl transition flex items-center gap-1.5 cursor-pointer"
+        >
+          <span>⚙️</span>
+          <span class="hidden sm:inline">Kelola Toko</span>
+          <span class="sm:hidden">Kelola</span>
+        </button>
+        <button
+          type="button"
+          onclick="openCartModal()"
+          class="relative bg-accent-500 hover:bg-accent-600 text-white text-xs sm:text-sm font-bold px-3 py-2 rounded-xl transition flex items-center gap-1.5 shadow cursor-pointer"
+        >
+          <span>🛒</span>
+          <span class="hidden sm:inline">Keranjang</span>
+          <span id="cart-badge" class="bg-white text-brand-800 text-[11px] font-extrabold px-1.5 py-0.5 rounded-full min-w-[20px] text-center">0</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Search Bar + Voice Search -->
+    <div class="max-w-5xl mx-auto px-4 pb-3">
+      <div class="relative flex items-center gap-2">
+        <div class="relative flex-1">
+          <span class="absolute inset-y-0 left-3 flex items-center text-slate-400 pointer-events-none">🔍</span>
+          <input
+            id="search-input"
+            type="text"
+            placeholder="Cari bawang, beras, sayur segar, minyak..."
+            class="w-full pl-9 pr-11 py-2.5 rounded-xl bg-white text-slate-800 text-sm placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-accent-400 shadow-inner"
+          />
+          <button
+            type="button"
+            id="voice-btn"
+            onclick="startVoiceSearch()"
+            title="Cari dengan suara"
+            class="absolute inset-y-1.5 right-1.5 px-2.5 rounded-lg bg-brand-50 hover:bg-brand-100 text-brand-700 text-sm font-bold flex items-center justify-center transition cursor-pointer"
+          >
+            🎤
+          </button>
+        </div>
+      </div>
+      <p id="voice-status" class="hidden text-[11px] text-accent-100 font-medium mt-1">🎙️ Mendengarkan... silakan sebutkan nama barang.</p>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 pt-4 space-y-8">
+
+    <!-- Hero Banner (Utuh tanpa terpotong) -->
+    <section class="bg-white rounded-2xl shadow-sm border border-brand-100 overflow-hidden">
+      <div class="w-full bg-brand-50 flex items-center justify-center p-2 sm:p-4">
+        <img
+          id="hero-banner-img"
+          src="logo-tio-greens.jpg"
+          alt="Banner Toko Tio Greens"
+          class="w-full max-h-[380px] object-contain rounded-xl"
+        />
+      </div>
+      <div class="p-4 sm:p-6 bg-gradient-to-r from-brand-700 to-brand-600 text-white flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div class="space-y-1.5">
+          <span class="inline-block bg-accent-400 text-brand-900 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full">
+            GRATIS ONGKIR Tanjung Senang ≥ Rp100.000
+          </span>
+          <h2 class="text-lg sm:text-2xl font-extrabold leading-snug">
+            Belanja Sayur & Sembako Segar, Antar Cepat ke Rumah
+          </h2>
+          <p class="text-xs sm:text-sm text-brand-100">
+            Buka setiap hari • Pesan mudah lewat web, langsung terhubung ke WhatsApp <strong>082382237213</strong>.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-2 shrink-0">
+          <a
+            href="#katalog"
+            class="inline-flex items-center justify-center bg-accent-500 hover:bg-accent-600 text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow transition"
+          >
+            Lihat Katalog ↓
+          </a>
+          <button
+            type="button"
+            onclick="shareStoreToWhatsApp()"
+            class="inline-flex items-center justify-center bg-white/15 hover:bg-white/25 border border-white/30 text-white font-semibold text-xs sm:text-sm px-4 py-2.5 rounded-xl transition cursor-pointer"
+          >
+            📲 Bagikan ke WA
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Kartu Sambutan Ramah Berlatar Gradasi (Tampil Menarik Saat Scan QR / Buka Link) -->
+    <section class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-emerald-900 via-brand-700 to-lime-600 text-white p-5 sm:p-6 shadow-md border border-brand-500/30">
+      <div class="relative z-10 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div class="space-y-1.5 max-w-2xl">
+          <p class="text-[11px] uppercase tracking-wider font-extrabold text-accent-100">
+            ✨ Selamat Datang di Toko Tio Greens
+          </p>
+          <h3 class="text-base sm:text-xl font-extrabold leading-snug">
+            Terima kasih sudah mampir! Sayur segar, bumbu dapur & sembako pilihan siap kami siapkan untuk keluarga Anda.
+          </h3>
+          <p class="text-xs sm:text-sm text-brand-50/95">
+            Jl Padat Karya No 79, Labuhan Dalam, Tanjung Senang • Bisa Antar ke Rumah atau Ambil di Toko (Rp0) • Bayar COD / Transfer / QRIS.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-2 shrink-0">
+          <button
+            type="button"
+            onclick="copyWelcomeWaText()"
+            class="inline-flex items-center justify-center gap-1.5 bg-white text-brand-900 hover:bg-brand-50 font-extrabold text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow transition cursor-pointer"
+          >
+            📋 Salin Teks WA
+          </button>
+          <a
+            href="https://wa.me/6282382237213?text=Halo%20Toko%20Tio%20Greens%2C%20saya%20baru%20scan%20QR%20brosur%20dan%20ingin%20belanja%20sayur%20%26%20sembako."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center gap-1.5 bg-accent-500 hover:bg-accent-600 text-white font-extrabold text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow transition"
+          >
+            💬 Sapa via WA
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1. Promo & Bundle Sayuran Section -->
+    <section id="promo" class="space-y-3">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <div>
+          <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">🔥 Promo & Bundle Sayuran</h3>
+          <p class="text-xs sm:text-sm text-slate-500">Hemat lebih banyak dengan paket masak & harga spesial hari ini</p>
+        </div>
+        <button
+          type="button"
+          onclick="openAdminModal('products')"
+          class="self-start sm:self-auto text-xs font-bold text-accent-700 hover:text-accent-600 bg-accent-50 border border-accent-400/50 px-3 py-1.5 rounded-xl cursor-pointer transition"
+        >
+          + Atur Promo
+        </button>
+      </div>
+      <div id="promo-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4"></div>
+    </section>
+
+    <!-- 2. Product Catalog Section -->
+    <section id="katalog" class="scroll-mt-24 space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <div>
+          <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">Katalog Sayur & Sembako</h3>
+          <p class="text-xs sm:text-sm text-slate-500">Pilih kategori atau urutkan sesuai kebutuhan Anda</p>
+        </div>
+        <div class="flex items-center gap-2 flex-wrap">
+          <select
+            id="sort-filter"
+            onchange="renderProducts()"
+            class="text-xs sm:text-sm font-semibold bg-white border border-slate-200 rounded-xl px-3 py-1.5 text-slate-700 outline-none focus:ring-2 focus:ring-brand-500"
+          >
+            <option value="default">Urutan: Default</option>
+            <option value="promo">Promo Saja</option>
+            <option value="price-asc">Harga Terendah</option>
+            <option value="price-desc">Harga Tertinggi</option>
+          </select>
+          <span id="product-count" class="text-xs sm:text-sm text-brand-700 font-semibold bg-brand-50 border border-brand-200 px-3 py-1 rounded-full"></span>
+        </div>
+      </div>
+
+      <!-- Category Pills -->
+      <div id="category-pills" class="flex gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+
+      <!-- Product Grid -->
+      <div id="product-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 sm:gap-4"></div>
+    </section>
+
+    <!-- 3. Promotional Videos Section -->
+    <section id="video-section" class="space-y-3">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">🎬 Video Promo & Tips Dapur</h3>
+          <p class="text-xs sm:text-sm text-slate-500">Tampil utuh sesuai rasio asli (YouTube, Shorts & MP4)</p>
+        </div>
+      </div>
+      <div id="video-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- 4. Store Photo Gallery Section -->
+    <section id="gallery-section" class="space-y-3">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">📸 Suasana Toko Kami</h3>
+          <p class="text-xs sm:text-sm text-slate-500">Jl Padat Karya No 79, Labuhan Dalam, Tanjung Senang, Bandar Lampung</p>
+        </div>
+      </div>
+      <div id="gallery-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4"></div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="max-w-5xl mx-auto px-4 mt-12 pt-6 border-t border-brand-200/80">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div class="space-y-1">
+        <p class="font-extrabold text-slate-900 text-sm">Toko Tio Greens — Sayur Segar & Sembako Harian</p>
+        <p class="text-xs text-slate-500">Jl Padat Karya No 79, Labuhan Dalam, Tanjung Senang, Bandar Lampung • Telp/WA: 082382237213</p>
+        <p class="text-[11px] text-slate-400">Perubahan produk dari menu Kelola Toko tersimpan di browser Anda (localStorage).</p>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <button
+          type="button"
+          onclick="shareStoreToWhatsApp()"
+          class="inline-flex items-center justify-center gap-1.5 bg-green-600 hover:bg-green-700 text-white font-semibold text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow-sm transition cursor-pointer"
+        >
+          📲 Bagikan ke WA
+        </button>
+        <button
+          type="button"
+          onclick="openQrModal()"
+          class="inline-flex items-center justify-center gap-1.5 bg-white hover:bg-brand-50 text-brand-800 border border-brand-200 font-semibold text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow-sm transition cursor-pointer"
+        >
+          🧾 QR Brosur
+        </button>
+        <a
+          href="https://www.google.com/maps/search/?api=1&query=Jl+Padat+Karya+No+79%2C+Labuhan+Dalam%2C+Tanjung+Senang%2C+Bandar+Lampung"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center justify-center gap-1.5 bg-accent-50 hover:bg-accent-100 text-accent-700 border border-accent-400/50 font-semibold text-xs sm:text-sm px-4 py-2.5 rounded-xl transition"
+        >
+          📍 Peta Tanjung Senang
+        </a>
+        <a
+          href="https://wa.me/6282382237213?text=Halo%20Toko%20Tio%20Greens%2C%20saya%20mau%20tanya%20ketersediaan%20sayur%20%26%20sembako."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center justify-center gap-1.5 bg-brand-700 hover:bg-brand-800 text-white font-semibold text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow-sm transition"
+        >
+          💬 WhatsApp Toko
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- QR Code Brosur Modal -->
+  <div id="qr-modal" class="fixed inset-0 bg-black/60 z-50 hidden items-center justify-center p-4">
+    <div class="bg-white w-full max-w-sm rounded-2xl overflow-hidden shadow-2xl">
+      <div class="px-5 py-3.5 bg-brand-700 text-white flex items-center justify-between">
+        <div>
+          <h3 class="font-extrabold text-base">QR Code Brosur Toko</h3>
+          <p class="text-[11px] text-brand-100">Scan kamera HP untuk buka Toko Tio Greens</p>
+        </div>
+        <button type="button" onclick="closeQrModal()" class="text-white/80 hover:text-white text-2xl font-bold leading-none cursor-pointer">×</button>
+      </div>
+      <div class="p-5 space-y-4 text-center">
+        <div>
+          <label for="qr-url-input" class="block text-xs font-bold text-slate-700 text-left mb-1">Link Toko (GitHub Pages / HTTPS)</label>
+          <input
+            id="qr-url-input"
+            type="url"
+            placeholder="https://username.github.io/toko-tio-greens/"
+            oninput="updateQrPreview()"
+            class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-brand-500"
+          />
+        </div>
+
+        <div class="bg-brand-50 border border-brand-200 rounded-2xl p-4 flex flex-col items-center gap-2">
+          <img
+            id="qr-image"
+            src=""
+            alt="QR Code Toko Tio Greens"
+            class="w-48 h-48 object-contain bg-white p-2 rounded-xl border border-slate-200"
+          />
+          <p class="font-extrabold text-sm text-brand-900">TOKO TIO GREENS</p>
+          <p class="text-[11px] text-slate-600">Jl Padat Karya No 79, Tanjung Senang • WA 082382237213</p>
+        </div>
+
+        <div class="flex gap-2">
+          <button
+            type="button"
+            onclick="downloadQrCard()"
+            class="flex-1 bg-brand-700 hover:bg-brand-800 text-white text-xs sm:text-sm font-bold py-2.5 rounded-xl cursor-pointer transition"
+          >
+            ⬇️ Unduh Kartu QR
+          </button>
+          <button
+            type="button"
+            onclick="window.print()"
+            class="px-4 py-2.5 rounded-xl bg-accent-500 hover:bg-accent-600 text-white text-xs sm:text-sm font-bold cursor-pointer transition"
+          >
+            🖨️ Cetak
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Bottom Cart Bar (Mobile-friendly) -->
+  <div id="floating-cart-bar" class="fixed bottom-4 left-4 right-4 max-w-5xl mx-auto hidden z-20">
+    <button
+      type="button"
+      onclick="openCartModal()"
+      class="w-full bg-brand-700 hover:bg-brand-800 text-white rounded-2xl px-4 py-3 shadow-xl flex items-center justify-between transition cursor-pointer"
+    >
+      <div class="flex items-center gap-2.5">
+        <span id="float-count" class="bg-accent-500 text-white text-xs font-extrabold px-2.5 py-1 rounded-lg">0 item</span>
+        <span class="text-sm font-bold">Lihat Keranjang</span>
+      </div>
+      <span id="float-total" class="font-extrabold text-base">Rp0</span>
+    </button>
+  </div>
+
+  <!-- Cart Modal -->
+  <div id="cart-modal" class="fixed inset-0 bg-black/50 z-40 hidden items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white w-full max-w-lg rounded-t-2xl sm:rounded-2xl max-h-[92vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="px-5 py-3.5 bg-brand-700 text-white flex items-center justify-between">
+        <div>
+          <h3 class="font-extrabold text-base">Keranjang Belanja</h3>
+          <p class="text-[11px] text-brand-100">Checkout cepat langsung ke WhatsApp</p>
+        </div>
+        <button type="button" onclick="closeCartModal()" class="text-white/80 hover:text-white text-2xl font-bold leading-none cursor-pointer">×</button>
+      </div>
+
+      <div class="p-4 sm:p-5 overflow-y-auto flex-1 space-y-4">
+        <div id="cart-items-container" class="space-y-2.5"></div>
+
+        <div id="cart-form-section" class="space-y-3 pt-3 border-t border-slate-200 hidden">
+          <div>
+            <label for="delivery-area" class="block text-xs font-bold text-slate-700 mb-1">Kecamatan / Opsi Pengambilan *</label>
+            <select id="delivery-area" onchange="renderCart()" class="w-full px-3 py-2.5 rounded-xl bg-white border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+              <option value="Ambil di Toko (Rp0)" data-fee="0">Ambil di Toko — Tanjung Senang (GRATIS / Rp0)</option>
+              <option value="Tanjung Senang" data-fee="5000" selected>Tanjung Senang (Rp5.000 — GRATIS ≥ Rp100rb)</option>
+              <option value="Rajabasa" data-fee="10000">Rajabasa (Rp10.000)</option>
+              <option value="Kedaton" data-fee="10000">Kedaton (Rp10.000)</option>
+              <option value="Sukarame" data-fee="12000">Sukarame (Rp12.000)</option>
+              <option value="Way Halim" data-fee="12000">Way Halim (Rp12.000)</option>
+              <option value="Lainnya (Bandar Lampung)" data-fee="15000">Lainnya — Bandar Lampung (Rp15.000)</option>
+            </select>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div>
+              <label for="payment-method" class="block text-xs font-bold text-slate-700 mb-1">Metode Bayar</label>
+              <select id="payment-method" onchange="togglePaymentBox()" class="w-full px-3 py-2.5 rounded-xl bg-white border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+                <option value="COD (Bayar di Tempat)">COD (Bayar di Tempat)</option>
+                <option value="Transfer Bank">Transfer Bank</option>
+                <option value="QRIS">QRIS</option>
+              </select>
+            </div>
+            <div>
+              <label for="delivery-slot" class="block text-xs font-bold text-slate-700 mb-1">Slot Waktu Antar/Ambil</label>
+              <select id="delivery-slot" class="w-full px-3 py-2.5 rounded-xl bg-white border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+                <option value="Pagi (07.00 - 10.00 WIB)">Pagi (07.00 – 10.00)</option>
+                <option value="Siang (11.00 - 14.00 WIB)">Siang (11.00 – 14.00)</option>
+                <option value="Sore (16.00 - 19.00 WIB)">Sore (16.00 – 19.00)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Panel Info QRIS / Transfer Bank -->
+          <div id="qris-payment-box" class="hidden bg-brand-50 border border-brand-200 rounded-xl p-3.5 text-center space-y-2">
+            <p class="text-xs font-extrabold text-brand-900">Scan QRIS Toko Tio Greens</p>
+            <img id="cart-qris-image" src="" alt="QRIS Toko Tio Greens" class="w-44 h-44 mx-auto object-contain bg-white p-2 rounded-xl border border-slate-200" />
+            <p id="cart-qris-empty-note" class="text-[11px] text-slate-600">
+              Belum ada gambar QRIS terpasang. Anda bisa mengunggahnya di <strong>Kelola Toko → Foto Toko</strong>, lalu kirim bukti bayar ke WA.
+            </p>
+          </div>
+
+          <div id="transfer-payment-box" class="hidden bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs text-slate-700 space-y-1">
+            <p class="font-extrabold text-slate-900">Info Transfer Bank</p>
+            <p>Silakan konfirmasi rekening tujuan di WhatsApp <strong>082382237213</strong> dan kirim bukti transfer.</p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div>
+              <label for="buyer-name" class="block text-xs font-bold text-slate-700 mb-1">Nama Penerima *</label>
+              <input id="buyer-name" type="text" placeholder="Contoh: Ibu Sari" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" />
+            </div>
+            <div>
+              <label for="buyer-notes" class="block text-xs font-bold text-slate-700 mb-1">Catatan (opsional)</label>
+              <input id="buyer-notes" type="text" placeholder="Misal: cabai yang pedas" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" />
+            </div>
+          </div>
+
+          <div>
+            <label for="buyer-address" class="block text-xs font-bold text-slate-700 mb-1">Alamat Lengkap / Patokan *</label>
+            <textarea id="buyer-address" rows="2" placeholder="Jalan, nomor rumah, RT/RW, patokan..." class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500"></textarea>
+          </div>
+
+          <div id="checkout-error" class="hidden p-3 rounded-xl bg-red-50 border border-red-200 text-xs text-red-700 font-semibold"></div>
+
+          <div class="bg-brand-50 rounded-xl p-3.5 space-y-1.5 text-sm border border-brand-200">
+            <div class="flex justify-between text-slate-600"><span>Subtotal</span><span id="summary-subtotal" class="font-semibold">Rp0</span></div>
+            <div class="flex justify-between text-slate-600"><span>Ongkir</span><span id="summary-shipping" class="font-semibold">Rp0</span></div>
+            <p id="free-ship-note" class="text-[11px] text-brand-700 font-bold hidden">🎉 Anda mendapat Gratis Ongkir Tanjung Senang!</p>
+            <div class="flex justify-between font-extrabold text-slate-900 pt-2 border-t border-brand-200 text-base">
+              <span>Total Bayar</span><span id="summary-total" class="text-brand-800">Rp0</span>
+            </div>
+          </div>
+
+          <div class="flex gap-2">
+            <button
+              type="button"
+              onclick="clearCart()"
+              class="px-3.5 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition cursor-pointer"
+            >
+              Kosongkan
+            </button>
+            <button
+              type="button"
+              onclick="checkoutWhatsApp()"
+              class="flex-1 bg-green-600 hover:bg-green-700 text-white font-extrabold text-sm py-3 rounded-xl shadow flex items-center justify-center gap-2 transition cursor-pointer"
+            >
+              <span>💬</span> <span>Pesan via WhatsApp</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Riwayat Pesanan Terakhir -->
+        <div id="order-history-box" class="hidden bg-slate-50 p-3.5 rounded-xl border border-slate-200 space-y-2">
+          <div class="flex items-center justify-between">
+            <h4 class="text-xs font-extrabold text-slate-800">🕒 Riwayat Pesanan Terakhir</h4>
+            <button type="button" onclick="clearOrderHistory()" class="text-[11px] text-slate-400 hover:text-red-600 cursor-pointer">Hapus</button>
+          </div>
+          <div id="order-history-list" class="space-y-1.5"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin / Kelola Toko Modal -->
+  <div id="admin-modal" class="fixed inset-0 bg-black/50 z-50 hidden items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white w-full max-w-2xl rounded-t-2xl sm:rounded-2xl max-h-[92vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="px-5 py-3.5 bg-slate-900 text-white flex items-center justify-between">
+        <div>
+          <h3 class="font-extrabold text-base">Kelola Toko (Admin)</h3>
+          <p class="text-[11px] text-slate-300">Atur produk, promo, foto toko, video & backup data</p>
+        </div>
+        <button type="button" onclick="closeAdminModal()" class="text-slate-300 hover:text-white text-2xl font-bold leading-none cursor-pointer">×</button>
+      </div>
+
+      <!-- Info & Export/Import Bar -->
+      <div class="px-4 py-2.5 bg-accent-50 border-b border-accent-200 text-xs text-accent-700 flex items-center justify-between gap-2 flex-wrap">
+        <span>ℹ️ Tersimpan di browser (<strong>localStorage</strong>).</span>
+        <div class="flex items-center gap-3">
+          <button type="button" onclick="exportCatalogJson()" class="font-bold text-brand-700 hover:underline cursor-pointer">Ekspor JSON</button>
+          <label class="font-bold text-brand-700 hover:underline cursor-pointer">
+            Impor JSON
+            <input type="file" accept="application/json" onchange="importCatalogJson(event)" class="hidden" />
+          </label>
+          <button type="button" onclick="requestPinSetup()" class="font-bold text-slate-700 hover:underline cursor-pointer">Atur PIN</button>
+          <button type="button" onclick="resetAllData()" class="font-bold text-red-700 hover:underline cursor-pointer">Reset Awal</button>
+        </div>
+      </div>
+
+      <!-- Tabs -->
+      <div class="flex border-b border-slate-200 bg-slate-50 px-4 pt-2 gap-1.5">
+        <button type="button" onclick="switchAdminTab('products')" id="tab-btn-products" class="px-4 py-2 text-xs sm:text-sm font-bold rounded-t-lg border border-b-0 border-slate-200 bg-white text-brand-700 cursor-pointer">Produk</button>
+        <button type="button" onclick="switchAdminTab('photos')" id="tab-btn-photos" class="px-4 py-2 text-xs sm:text-sm font-bold rounded-t-lg text-slate-600 hover:text-slate-900 cursor-pointer">Foto Toko</button>
+        <button type="button" onclick="switchAdminTab('videos')" id="tab-btn-videos" class="px-4 py-2 text-xs sm:text-sm font-bold rounded-t-lg text-slate-600 hover:text-slate-900 cursor-pointer">Video Promo</button>
+      </div>
+
+      <div class="p-4 sm:p-5 overflow-y-auto flex-1 space-y-5">
+
+        <!-- Tab: Produk -->
+        <div id="admin-tab-products" class="space-y-5">
+          <form id="product-form" onsubmit="saveProduct(event)" class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-3">
+            <h4 id="product-form-title" class="font-extrabold text-sm text-slate-800">Tambah Produk / Promo Baru</h4>
+            <input type="hidden" id="prod-id" />
+            <input type="hidden" id="prod-image-data" />
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-slate-600 mb-1">Nama Barang *</label>
+                <input id="prod-name" required type="text" placeholder="Contoh: Paket Tumis Harian" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-600 mb-1">Kategori *</label>
+                <select id="prod-category" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white">
+                  <option>Sayur Segar</option>
+                  <option>Bawang & Bumbu</option>
+                  <option>Sembako</option>
+                  <option>Paket Hemat</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-600 mb-1">Harga Jual (Rp) *</label>
+                <input id="prod-price" required type="number" min="500" placeholder="25000" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-600 mb-1">Harga Normal / Coret (opsional)</label>
+                <input id="prod-original-price" type="number" min="0" placeholder="32000 (isi jika promo)" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-600 mb-1">Satuan *</label>
+                <input id="prod-unit" required type="text" placeholder="kg / ikat / liter / paket" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-600 mb-1">Status Stok</label>
+                <select id="prod-status" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white">
+                  <option value="Tersedia">Tersedia</option>
+                  <option value="Stok Menipis">Stok Menipis</option>
+                  <option value="Habis">Habis</option>
+                </select>
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">Foto Produk (URL atau Unggah dari HP)</label>
+              <input id="prod-image-url" type="text" placeholder="Tempel URL gambar (opsional)..." class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white mb-2" />
+              <div class="flex items-center gap-3">
+                <img id="prod-image-preview" src="https://placehold.co/120x120/ecfdf5/047857?text=Foto" alt="Preview" class="w-16 h-16 rounded-lg object-contain bg-white border border-slate-200 p-1 shrink-0" />
+                <input type="file" accept="image/*" onchange="handleImageFileUpload(event, 'prod-image-preview', 'prod-image-data')" class="text-xs w-full" />
+              </div>
+            </div>
+            <div class="flex gap-2">
+              <button type="submit" class="bg-brand-700 hover:bg-brand-800 text-white text-xs sm:text-sm font-bold px-4 py-2 rounded-lg cursor-pointer">Simpan Produk</button>
+              <button type="button" onclick="resetProductForm()" class="bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs sm:text-sm font-semibold px-4 py-2 rounded-lg cursor-pointer">Batal</button>
+            </div>
+          </form>
+
+          <div class="space-y-2">
+            <h4 class="font-extrabold text-sm text-slate-800">Daftar Produk Saat Ini</h4>
+            <div id="admin-product-list" class="space-y-2"></div>
+          </div>
+        </div>
+
+        <!-- Tab: Foto Toko -->
+        <div id="admin-tab-photos" class="space-y-5 hidden">
+          <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-3">
+            <h4 class="font-extrabold text-sm text-slate-800">Banner Utama Toko (<code>logo-tio-greens.jpg</code> — Tampil Utuh Tanpa Terpotong)</h4>
+            <div class="w-full bg-brand-50 border border-brand-100 rounded-xl p-2 flex items-center justify-center">
+              <img id="admin-banner-preview" src="logo-tio-greens.jpg" alt="Preview Banner" class="max-h-44 object-contain rounded-lg" />
+            </div>
+            <div class="flex gap-2">
+              <input id="banner-url-input" type="text" placeholder="Tempel URL gambar banner (default: logo-tio-greens.jpg)..." class="flex-1 border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white" />
+              <button type="button" onclick="saveBannerUrl()" class="bg-brand-700 hover:bg-brand-800 text-white text-xs font-bold px-4 py-2 rounded-lg cursor-pointer shrink-0">Simpan URL</button>
+            </div>
+            <input type="file" accept="image/*" onchange="handleBannerUpload(event)" class="text-xs w-full" />
+          </div>
+
+          <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-3">
+            <h4 class="font-extrabold text-sm text-slate-800">Tambah Foto Galeri "Suasana Toko Kami"</h4>
+            <input id="gallery-caption-input" type="text" placeholder="Keterangan foto (misal: Rak Sayur Pagi)" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white" />
+            <input id="gallery-url-input" type="text" placeholder="Tempel URL foto (opsional)..." class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white" />
+            <input id="gallery-file-input" type="file" accept="image/*" class="text-xs w-full" />
+            <button type="button" onclick="addGalleryPhoto()" class="bg-brand-700 hover:bg-brand-800 text-white text-xs sm:text-sm font-bold px-4 py-2 rounded-lg cursor-pointer">Tambah ke Galeri</button>
+          </div>
+
+          <div id="admin-gallery-list" class="grid grid-cols-2 sm:grid-cols-3 gap-3"></div>
+
+          <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-3">
+            <h4 class="font-extrabold text-sm text-slate-800">Gambar QRIS Toko (Tampil saat Pembeli Pilih QRIS)</h4>
+            <div class="w-full bg-white border border-slate-200 rounded-xl p-3 flex items-center justify-center">
+              <img id="admin-qris-preview" src="" alt="Preview QRIS" class="max-h-44 object-contain rounded-lg" />
+            </div>
+            <div class="flex gap-2">
+              <input id="qris-url-input" type="text" placeholder="Tempel URL gambar QRIS (opsional)..." class="flex-1 border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white" />
+              <button type="button" onclick="saveQrisUrl()" class="bg-brand-700 hover:bg-brand-800 text-white text-xs font-bold px-4 py-2 rounded-lg cursor-pointer shrink-0">Simpan URL</button>
+            </div>
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <input type="file" accept="image/*" onchange="handleQrisUpload(event)" class="text-xs" />
+              <button type="button" onclick="clearQrisImage()" class="text-xs font-bold text-red-600 hover:underline cursor-pointer">Hapus QRIS</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab: Video Promo -->
+        <div id="admin-tab-videos" class="space-y-5 hidden">
+          <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-3">
+            <h4 class="font-extrabold text-sm text-slate-800">Tambah Video Promo / Tips Dapur</h4>
+            <input id="video-title-input" type="text" placeholder="Judul video..." class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white" />
+            <input id="video-url-input" type="text" placeholder="Link YouTube, YouTube Shorts, atau MP4" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white" />
+            <button type="button" onclick="addVideo()" class="bg-brand-700 hover:bg-brand-800 text-white text-xs sm:text-sm font-bold px-4 py-2 rounded-lg cursor-pointer">Tambah Video</button>
+          </div>
+          <div id="admin-video-list" class="space-y-2"></div>
+        </div>
+
+      </div>
+
+      <div class="px-5 py-3 bg-slate-50 border-t border-slate-200 flex justify-end">
+        <button type="button" onclick="closeAdminModal()" class="bg-slate-800 hover:bg-slate-900 text-white text-xs sm:text-sm font-bold px-5 py-2 rounded-lg cursor-pointer">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom Confirm / PIN Modal -->
+  <div id="dialog-modal" class="fixed inset-0 bg-black/60 z-[90] hidden items-center justify-center p-4">
+    <div class="bg-white w-full max-w-sm rounded-2xl p-5 shadow-2xl space-y-3">
+      <h4 id="dialog-title" class="font-extrabold text-base text-slate-900">Konfirmasi</h4>
+      <p id="dialog-message" class="text-xs sm:text-sm text-slate-600"></p>
+      <input id="dialog-input" type="password" inputmode="numeric" placeholder="Masukkan PIN..." class="hidden w-full border border-slate-300 rounded-xl px-3 py-2 text-sm focus:ring-2 focus:ring-brand-500 outline-none" />
+      <div class="flex justify-end gap-2 pt-2">
+        <button type="button" id="dialog-cancel" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold cursor-pointer">Batal</button>
+        <button type="button" id="dialog-ok" class="px-4 py-2 rounded-xl bg-brand-700 text-white text-xs font-bold cursor-pointer">OK</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORE_NAME = 'Toko Tio Greens';
+    const WA_NUMBER = '6282382237213';
+    const STORAGE_KEY = 'toko_tio_greens_data_v1';
+    const HISTORY_KEY = 'toko_tio_greens_history_v1';
+    const ADMIN_PIN_KEY = 'toko_tio_greens_pin_v1';
+    const CATEGORIES = ['Semua', 'Sayur Segar', 'Bawang & Bumbu', 'Sembako', 'Paket Hemat'];
+    const FREE_SHIP_THRESHOLD = 100000;
+
+    const DEFAULT_DATA = {
+      banner: 'logo-tio-greens.jpg',
+      qrisImage: '',
+      products: [
+        { id: 1, name: 'Paket Masak Sop Lengkap', category: 'Paket Hemat', price: 25000, originalPrice: 32000, unit: 'paket', status: 'Tersedia', image: 'https://placehold.co/400x400/ecfdf5/047857?text=Paket+Sop' },
+        { id: 2, name: 'Paket Tumis Harian', category: 'Paket Hemat', price: 20000, originalPrice: 26000, unit: 'paket', status: 'Tersedia', image: 'https://placehold.co/400x400/fffbeb/b45309?text=Paket+Tumis' },
+        { id: 3, name: 'Paket Sembako Mini', category: 'Paket Hemat', price: 98000, originalPrice: 112000, unit: 'paket', status: 'Stok Menipis', image: 'https://placehold.co/400x400/ecfdf5/065f46?text=Sembako+Mini' },
+        { id: 4, name: 'Bayam Hijau Segar', category: 'Sayur Segar', price: 5000, originalPrice: 0, unit: 'ikat', status: 'Tersedia', image: 'https://placehold.co/400x400/dcfce7/166534?text=Bayam' },
+        { id: 5, name: 'Kangkung Segar', category: 'Sayur Segar', price: 4500, originalPrice: 0, unit: 'ikat', status: 'Tersedia', image: 'https://placehold.co/400x400/dcfce7/166534?text=Kangkung' },
+        { id: 6, name: 'Cabai Merah Keriting', category: 'Bawang & Bumbu', price: 15000, originalPrice: 18000, unit: '250 gr', status: 'Stok Menipis', image: 'https://placehold.co/400x400/fee2e2/991b1b?text=Cabai+Merah' },
+        { id: 7, name: 'Bawang Merah Brebes', category: 'Bawang & Bumbu', price: 22000, originalPrice: 0, unit: '500 gr', status: 'Tersedia', image: 'https://placehold.co/400x400/fce7f3/9d174d?text=Bawang+Merah' },
+        { id: 8, name: 'Bawang Putih Kating', category: 'Bawang & Bumbu', price: 20000, originalPrice: 0, unit: '500 gr', status: 'Tersedia', image: 'https://placehold.co/400x400/fef9c3/854d0e?text=Bawang+Putih' },
+        { id: 9, name: 'Beras Premium Pulen', category: 'Sembako', price: 74000, originalPrice: 78000, unit: '5 kg', status: 'Tersedia', image: 'https://placehold.co/400x400/f1f5f9/334155?text=Beras+5kg' },
+        { id: 10, name: 'Minyak Goreng Pouch', category: 'Sembako', price: 18500, originalPrice: 0, unit: '1 liter', status: 'Tersedia', image: 'https://placehold.co/400x400/fef3c7/92400e?text=Minyak+1L' },
+        { id: 11, name: 'Telur Ayam Negeri', category: 'Sembako', price: 29000, originalPrice: 0, unit: '1 kg', status: 'Tersedia', image: 'https://placehold.co/400x400/ffedd5/9a3412?text=Telur+1kg' },
+        { id: 12, name: 'Tepung Terigu Serbaguna', category: 'Sembako', price: 12000, originalPrice: 0, unit: '1 kg', status: 'Tersedia', image: 'https://placehold.co/400x400/f8fafc/334155?text=Terigu+1kg' }
+      ],
+      gallery: [
+        { id: 1, caption: 'Rak Sayur & Buah Segar', url: 'https://placehold.co/600x400/ecfdf5/047857?text=Rak+Sayur+Segar' },
+        { id: 2, caption: 'Stok Bawang & Bumbu Lengkap', url: 'https://placehold.co/600x400/fffbeb/b45309?text=Bawang+%26+Bumbu' },
+        { id: 3, caption: 'Kebutuhan Sembako Harian', url: 'https://placehold.co/600x400/f1f5f9/0f172a?text=Sembako+Harian' }
+      ],
+      videos: [
+        { id: 1, title: 'Promo Sayur Segar & Paket Hemat Minggu Ini', url: 'https://www.youtube.com/watch?v=aqz-KE-bpKQ' }
+      ]
+    };
+
+    let appData = loadData();
+    let cart = {};
+    let activeCategory = 'Semua';
+    let searchQuery = '';
+
+    function loadData() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(DEFAULT_DATA);
+        const parsed = JSON.parse(raw);
+        if (!parsed || !Array.isArray(parsed.products)) return structuredClone(DEFAULT_DATA);
+        return parsed;
+      } catch (e) {
+        return structuredClone(DEFAULT_DATA);
+      }
+    }
+
+    function saveData() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+      } catch (e) {
+        showToast('Penyimpanan browser penuh. Gunakan foto lebih kecil atau Ekspor JSON.');
+      }
+    }
+
+    function formatRupiah(n) {
+      return 'Rp' + Number(n || 0).toLocaleString('id-ID');
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.add('hidden'), 2600);
+    }
+
+    function openDialog({ title, message, showInput = false, okText = 'OK' }) {
+      return new Promise(resolve => {
+        const modal = document.getElementById('dialog-modal');
+        document.getElementById('dialog-title').textContent = title;
+        document.getElementById('dialog-message').textContent = message;
+        const input = document.getElementById('dialog-input');
+        input.value = '';
+        input.classList.toggle('hidden', !showInput);
+        document.getElementById('dialog-ok').textContent = okText;
+
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        if (showInput) setTimeout(() => input.focus(), 50);
+
+        const close = val => {
+          modal.classList.add('hidden');
+          modal.classList.remove('flex');
+          resolve(val);
+        };
+        document.getElementById('dialog-cancel').onclick = () => close(null);
+        document.getElementById('dialog-ok').onclick = () => close(showInput ? input.value : true);
+      });
+    }
+
+    function getVideoEmbed(url) {
+      if (!url) return null;
+      if (/\.(mp4|webm|ogg)(\?.*)?$/i.test(url)) return { type: 'mp4', src: url };
+      const shortsMatch = url.match(/youtube\.com\/shorts\/([A-Za-z0-9_-]{6,})/);
+      if (shortsMatch) return { type: 'shorts', src: `https://www.youtube.com/embed/${shortsMatch[1]}` };
+      const ytMatch = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
+      if (ytMatch) return { type: 'youtube', src: `https://www.youtube.com/embed/${ytMatch[1]}` };
+      return null;
+    }
+
+    function compressImageFile(file, maxWidth = 1000, quality = 0.78) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            const scale = Math.min(1, maxWidth / img.width);
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.onerror = reject;
+          img.src = reader.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function renderBanner() {
+      const src = appData.banner || DEFAULT_DATA.banner;
+      document.getElementById('hero-banner-img').src = src;
+      const preview = document.getElementById('admin-banner-preview');
+      if (preview) preview.src = src;
+      renderQrisPreview();
+    }
+
+    function renderQrisPreview() {
+      const qrisSrc = appData.qrisImage || '';
+      const cartImg = document.getElementById('cart-qris-image');
+      const cartNote = document.getElementById('cart-qris-empty-note');
+      const adminImg = document.getElementById('admin-qris-preview');
+
+      if (cartImg) {
+        if (qrisSrc) {
+          cartImg.src = qrisSrc;
+          cartImg.classList.remove('hidden');
+          if (cartNote) cartNote.classList.add('hidden');
+        } else {
+          cartImg.removeAttribute('src');
+          cartImg.classList.add('hidden');
+          if (cartNote) cartNote.classList.remove('hidden');
+        }
+      }
+
+      if (adminImg) {
+        if (qrisSrc) {
+          adminImg.src = qrisSrc;
+          adminImg.classList.remove('hidden');
+        } else {
+          adminImg.removeAttribute('src');
+          adminImg.classList.add('hidden');
+        }
+      }
+    }
+
+    function togglePaymentBox() {
+      const methodEl = document.getElementById('payment-method');
+      const qrisBox = document.getElementById('qris-payment-box');
+      const tfBox = document.getElementById('transfer-payment-box');
+      if (!methodEl || !qrisBox || !tfBox) return;
+
+      qrisBox.classList.toggle('hidden', methodEl.value !== 'QRIS');
+      tfBox.classList.toggle('hidden', methodEl.value !== 'Transfer Bank');
+      renderQrisPreview();
+    }
+
+    function renderPromoSection() {
+      const grid = document.getElementById('promo-grid');
+      const promos = appData.products.filter(p => (Number(p.originalPrice) > Number(p.price)) || p.category === 'Paket Hemat');
+      if (!promos.length) {
+        grid.innerHTML = `<div class="col-span-full bg-white rounded-2xl p-6 text-center text-xs text-slate-500 border border-dashed border-slate-300">Belum ada promo aktif. Tambahkan lewat menu <strong>Kelola Toko → Produk</strong>.</div>`;
+        return;
+      }
+      grid.innerHTML = promos.map(p => {
+        const hasDisc = Number(p.originalPrice) > Number(p.price);
+        const pct = hasDisc ? Math.round(((p.originalPrice - p.price) / p.originalPrice) * 100) : 0;
+        const qty = cart[p.id] || 0;
+        return `
+          <div class="bg-white rounded-2xl border border-accent-400/50 shadow-sm overflow-hidden flex items-center gap-3 p-3">
+            <div class="w-24 h-24 rounded-xl bg-brand-50 flex items-center justify-center p-1 shrink-0 relative">
+              <img src="${escapeHtml(p.image || 'https://placehold.co/200x200/ecfdf5/047857?text=Promo')}" alt="${escapeHtml(p.name)}" class="w-full h-full object-contain rounded-lg" />
+              ${hasDisc ? `<span class="absolute -top-1 -left-1 bg-red-600 text-white text-[10px] font-extrabold px-1.5 py-0.5 rounded-full">-${pct}%</span>` : ''}
+            </div>
+            <div class="min-w-0 flex-1 space-y-1">
+              <span class="inline-block text-[10px] font-bold text-accent-700 bg-accent-100 px-2 py-0.5 rounded-full">${escapeHtml(p.category)}</span>
+              <h4 class="font-extrabold text-sm text-slate-900 leading-snug line-clamp-2">${escapeHtml(p.name)}</h4>
+              <div class="flex items-baseline gap-1.5 flex-wrap">
+                <span class="font-extrabold text-brand-700 text-sm">${formatRupiah(p.price)}</span>
+                ${hasDisc ? `<span class="text-[11px] text-slate-400 line-through">${formatRupiah(p.originalPrice)}</span>` : ''}
+                <span class="text-[10px] text-slate-500">/ ${escapeHtml(p.unit)}</span>
+              </div>
+              <div class="pt-1">
+                ${p.status === 'Habis'
+                  ? `<span class="text-[11px] font-bold text-red-600">Stok Habis</span>`
+                  : qty === 0
+                    ? `<button type="button" onclick="updateCart(${p.id}, 1)" class="px-3 py-1 rounded-lg bg-accent-500 hover:bg-accent-600 text-white text-xs font-bold cursor-pointer transition">+ Ambil Promo</button>`
+                    : `<div class="inline-flex items-center gap-2 bg-brand-50 border border-brand-200 rounded-lg px-1 py-0.5">
+                        <button type="button" onclick="updateCart(${p.id}, -1)" class="w-6 h-6 rounded bg-white text-brand-700 font-bold text-xs cursor-pointer">−</button>
+                        <span class="text-xs font-extrabold text-brand-900 min-w-[16px] text-center">${qty}</span>
+                        <button type="button" onclick="updateCart(${p.id}, 1)" class="w-6 h-6 rounded bg-brand-700 text-white font-bold text-xs cursor-pointer">+</button>
+                      </div>`
+                }
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderCategories() {
+      const container = document.getElementById('category-pills');
+      container.innerHTML = CATEGORIES.map(cat => {
+        const active = cat === activeCategory;
+        return `<button type="button" onclick="setCategory('${cat}')" class="shrink-0 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold transition border cursor-pointer ${active ? 'bg-brand-700 text-white border-brand-700 shadow-sm' : 'bg-white text-slate-600 border-slate-200 hover:border-brand-500'}">${cat}</button>`;
+      }).join('');
+    }
+
+    function setCategory(cat) {
+      activeCategory = cat;
+      renderCategories();
+      renderProducts();
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById('product-grid');
+      const sortMode = document.getElementById('sort-filter') ? document.getElementById('sort-filter').value : 'default';
+
+      let filtered = appData.products.filter(p => {
+        const matchCat = activeCategory === 'Semua' || p.category === activeCategory;
+        const matchSearch = !searchQuery || p.name.toLowerCase().includes(searchQuery) || p.category.toLowerCase().includes(searchQuery);
+        const matchPromo = sortMode !== 'promo' || (Number(p.originalPrice) > Number(p.price)) || p.category === 'Paket Hemat';
+        return matchCat && matchSearch && matchPromo;
+      });
+
+      if (sortMode === 'price-asc') filtered = [...filtered].sort((a, b) => a.price - b.price);
+      if (sortMode === 'price-desc') filtered = [...filtered].sort((a, b) => b.price - a.price);
+
+      document.getElementById('product-count').textContent = `${filtered.length} produk`;
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="col-span-full bg-white rounded-2xl p-8 text-center text-slate-500 text-sm border border-dashed border-slate-300">Produk tidak ditemukan.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(p => {
+        const qty = cart[p.id] || 0;
+        const hasDisc = Number(p.originalPrice) > Number(p.price);
+        return `
+          <div class="bg-white rounded-2xl border border-brand-100 shadow-sm overflow-hidden flex flex-col">
+            <div class="relative h-36 sm:h-44 bg-brand-50/70 flex items-center justify-center p-2">
+              <img src="${escapeHtml(p.image || 'https://placehold.co/400x400/ecfdf5/047857?text=Tio+Greens')}" alt="${escapeHtml(p.name)}" class="w-full h-full object-contain rounded-lg" />
+              <span class="absolute top-2 left-2 bg-brand-700/90 text-white text-[10px] font-bold px-2 py-0.5 rounded-full">${escapeHtml(p.category)}</span>
+              ${hasDisc ? `<span class="absolute top-2 right-2 bg-red-600 text-white text-[10px] font-extrabold px-2 py-0.5 rounded-full">PROMO</span>` : ''}
+              ${p.status === 'Stok Menipis' ? `<span class="absolute bottom-2 left-2 bg-accent-500 text-white text-[10px] font-extrabold px-2 py-0.5 rounded-full shadow">Stok Menipis</span>` : ''}
+              ${p.status === 'Habis' ? `<div class="absolute inset-0 bg-slate-900/50 flex items-center justify-center text-white text-xs font-extrabold">HABIS</div>` : ''}
+            </div>
+            <div class="p-3 flex flex-col flex-1 justify-between gap-2">
+              <div>
+                <h4 class="font-bold text-xs sm:text-sm text-slate-800 leading-snug line-clamp-2">${escapeHtml(p.name)}</h4>
+                <p class="text-[11px] text-slate-500">${escapeHtml(p.unit)}</p>
+              </div>
+              <div class="space-y-2">
+                <div class="flex items-baseline gap-1.5 flex-wrap">
+                  <p class="font-extrabold text-sm sm:text-base text-brand-700">${formatRupiah(p.price)}</p>
+                  ${hasDisc ? `<p class="text-[11px] text-slate-400 line-through">${formatRupiah(p.originalPrice)}</p>` : ''}
+                </div>
+                ${p.status === 'Habis'
+                  ? `<button disabled class="w-full py-2 rounded-xl bg-slate-200 text-slate-500 text-xs font-bold cursor-not-allowed">Stok Habis</button>`
+                  : qty === 0
+                    ? `<button type="button" onclick="updateCart(${p.id}, 1)" class="w-full py-2 rounded-xl bg-accent-500 hover:bg-accent-600 text-white text-xs font-bold transition cursor-pointer">+ Tambah</button>`
+                    : `<div class="flex items-center justify-between bg-brand-50 border border-brand-200 rounded-xl px-1 py-1">
+                        <button type="button" onclick="updateCart(${p.id}, -1)" class="w-7 h-7 rounded-lg bg-white text-brand-700 font-bold shadow-sm hover:bg-brand-100 cursor-pointer">−</button>
+                        <span class="text-xs font-extrabold text-brand-900">${qty}</span>
+                        <button type="button" onclick="updateCart(${p.id}, 1)" class="w-7 h-7 rounded-lg bg-brand-700 text-white font-bold shadow-sm hover:bg-brand-800 cursor-pointer">+</button>
+                      </div>`
+                }
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderVideos() {
+      const grid = document.getElementById('video-grid');
+      if (!appData.videos.length) {
+        grid.innerHTML = `<p class="col-span-full text-xs text-slate-400">Belum ada video promosi.</p>`;
+        return;
+      }
+      grid.innerHTML = appData.videos.map(v => {
+        const info = getVideoEmbed(v.url);
+        let player = `<div class="p-4 text-xs text-slate-500 bg-slate-100">Link video tidak didukung: <a href="${escapeHtml(v.url)}" target="_blank" rel="noopener noreferrer" class="text-brand-700 underline">Buka tautan</a></div>`;
+        if (info && info.type === 'youtube') {
+          player = `<div class="w-full aspect-video bg-black"><iframe src="${info.src}" class="w-full h-full" allowfullscreen></iframe></div>`;
+        } else if (info && info.type === 'shorts') {
+          player = `<div class="w-full bg-black flex justify-center"><div class="w-full max-w-[300px] aspect-[9/16]"><iframe src="${info.src}" class="w-full h-full" allowfullscreen></iframe></div></div>`;
+        } else if (info && info.type === 'mp4') {
+          player = `<div class="w-full bg-black flex justify-center"><video src="${escapeHtml(info.src)}" controls class="w-full max-h-[420px] object-contain"></video></div>`;
+        }
+        return `
+          <div class="bg-white rounded-2xl overflow-hidden border border-brand-100 shadow-sm">
+            ${player}
+            <div class="p-3"><h4 class="font-bold text-sm text-slate-800">${escapeHtml(v.title)}</h4></div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderGallery() {
+      const grid = document.getElementById('gallery-grid');
+      if (!appData.gallery.length) {
+        grid.innerHTML = `<p class="col-span-full text-xs text-slate-400">Belum ada foto toko.</p>`;
+        return;
+      }
+      grid.innerHTML = appData.gallery.map(g => `
+        <div class="bg-white rounded-2xl overflow-hidden border border-brand-100 shadow-sm">
+          <div class="w-full h-40 sm:h-48 bg-brand-50 flex items-center justify-center p-1.5">
+            <img src="${escapeHtml(g.url)}" alt="${escapeHtml(g.caption)}" class="w-full h-full object-contain rounded-lg" />
+          </div>
+          ${g.caption ? `<p class="px-3 py-2 text-xs font-semibold text-slate-700 truncate">${escapeHtml(g.caption)}</p>` : ''}
+        </div>
+      `).join('');
+    }
+
+    function updateCart(id, delta) {
+      const next = (cart[id] || 0) + delta;
+      if (next <= 0) delete cart[id];
+      else cart[id] = next;
+      syncCartUI();
+      renderPromoSection();
+      renderProducts();
+      renderCart();
+    }
+
+    function clearCart() {
+      cart = {};
+      syncCartUI();
+      renderPromoSection();
+      renderProducts();
+      renderCart();
+    }
+
+    function getCartTotals() {
+      let itemCount = 0;
+      let subtotal = 0;
+      const items = [];
+      for (const [id, qty] of Object.entries(cart)) {
+        const p = appData.products.find(x => x.id === Number(id));
+        if (!p) continue;
+        itemCount += qty;
+        subtotal += p.price * qty;
+        items.push({ ...p, qty, lineTotal: p.price * qty });
+      }
+      const areaEl = document.getElementById('delivery-area');
+      const area = areaEl ? areaEl.value : 'Tanjung Senang';
+      const baseFee = areaEl ? Number(areaEl.selectedOptions[0].dataset.fee) : 5000;
+      const isFree = area === 'Tanjung Senang' && subtotal >= FREE_SHIP_THRESHOLD;
+      const shipping = items.length ? (isFree ? 0 : baseFee) : 0;
+      return { items, itemCount, subtotal, area, shipping, isFree, grandTotal: subtotal + shipping };
+    }
+
+    function syncCartUI() {
+      const { itemCount, subtotal } = getCartTotals();
+      document.getElementById('cart-badge').textContent = itemCount;
+      const bar = document.getElementById('floating-cart-bar');
+      if (itemCount > 0) {
+        bar.classList.remove('hidden');
+        document.getElementById('float-count').textContent = `${itemCount} item`;
+        document.getElementById('float-total').textContent = formatRupiah(subtotal);
+      } else {
+        bar.classList.add('hidden');
+      }
+    }
+
+    function renderCart() {
+      const { items, subtotal, shipping, isFree, grandTotal } = getCartTotals();
+      const container = document.getElementById('cart-items-container');
+      const formSection = document.getElementById('cart-form-section');
+
+      if (!items.length) {
+        container.innerHTML = `<div class="py-8 text-center text-slate-500 text-sm">Keranjang masih kosong. Yuk pilih sayur & sembako dulu!</div>`;
+        formSection.classList.add('hidden');
+        return;
+      }
+
+      formSection.classList.remove('hidden');
+      container.innerHTML = items.map(it => `
+        <div class="flex items-center justify-between gap-2.5 bg-slate-50 p-2.5 rounded-xl border border-slate-200">
+          <div class="w-12 h-12 rounded-lg bg-white border border-slate-200 flex items-center justify-center p-0.5 shrink-0">
+            <img src="${escapeHtml(it.image || 'https://placehold.co/80x80/ecfdf5/047857?text=Item')}" class="w-full h-full object-contain rounded" />
+          </div>
+          <div class="min-w-0 flex-1">
+            <h5 class="text-xs sm:text-sm font-bold text-slate-800 truncate">${escapeHtml(it.name)}</h5>
+            <p class="text-[11px] text-slate-500">${formatRupiah(it.price)} / ${escapeHtml(it.unit)}</p>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" onclick="updateCart(${it.id}, -1)" class="w-7 h-7 rounded-lg bg-white border border-slate-300 text-slate-700 font-bold text-xs cursor-pointer">−</button>
+            <span class="text-xs font-extrabold w-5 text-center">${it.qty}</span>
+            <button type="button" onclick="updateCart(${it.id}, 1)" class="w-7 h-7 rounded-lg bg-brand-700 text-white font-bold text-xs cursor-pointer">+</button>
+          </div>
+        </div>
+      `).join('');
+
+      document.getElementById('summary-subtotal').textContent = formatRupiah(subtotal);
+      document.getElementById('summary-shipping').textContent = shipping === 0 ? 'GRATIS' : formatRupiah(shipping);
+      document.getElementById('free-ship-note').classList.toggle('hidden', !isFree);
+      document.getElementById('summary-total').textContent = formatRupiah(grandTotal);
+    }
+
+    function checkoutWhatsApp() {
+      const name = document.getElementById('buyer-name').value.trim();
+      const address = document.getElementById('buyer-address').value.trim();
+      const notes = document.getElementById('buyer-notes').value.trim();
+      const errBox = document.getElementById('checkout-error');
+
+      if (!name || !address) {
+        errBox.textContent = 'Mohon lengkapi Nama Penerima dan Alamat Lengkap terlebih dahulu.';
+        errBox.classList.remove('hidden');
+        return;
+      }
+      errBox.classList.add('hidden');
+
+      const { items, subtotal, area, shipping, grandTotal } = getCartTotals();
+      const payment = document.getElementById('payment-method').value;
+      const slot = document.getElementById('delivery-slot').value;
+
+      try {
+        const history = JSON.parse(localStorage.getItem(HISTORY_KEY) || '[]');
+        history.unshift({
+          id: 'ord_' + Date.now(),
+          date: new Date().toLocaleDateString('id-ID'),
+          total: grandTotal,
+          items: items.map(it => ({ id: it.id, qty: it.qty })),
+          summary: items.map(it => `${it.name} x${it.qty}`).join(', ')
+        });
+        localStorage.setItem(HISTORY_KEY, JSON.stringify(history.slice(0, 5)));
+        renderOrderHistory();
+      } catch (e) {}
+
+      const msg = [
+        `Halo *${STORE_NAME}*, saya mau pesan:`,
+        ``,
+        ...items.map((it, i) => `${i + 1}. ${it.name} (${it.unit}) x${it.qty} = ${formatRupiah(it.lineTotal)}`),
+        ``,
+        `Subtotal: ${formatRupiah(subtotal)}`,
+        `Ongkir (${area}): ${shipping === 0 ? 'GRATIS' : formatRupiah(shipping)}`,
+        `Metode Bayar: ${payment}`,
+        `Waktu Antar/Ambil: ${slot}`,
+        `*Total Bayar: ${formatRupiah(grandTotal)}*`,
+        ``,
+        `Nama: ${name}`,
+        `Alamat: ${address}`,
+        notes ? `Catatan: ${notes}` : ''
+      ].filter(Boolean).join('\n');
+
+      window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+    }
+
+    function renderOrderHistory() {
+      const box = document.getElementById('order-history-box');
+      const list = document.getElementById('order-history-list');
+      if (!box || !list) return;
+      const history = JSON.parse(localStorage.getItem(HISTORY_KEY) || '[]');
+      if (!history.length) {
+        box.classList.add('hidden');
+        return;
+      }
+      box.classList.remove('hidden');
+      list.innerHTML = history.map(h => `
+        <div class="flex items-center justify-between gap-2 text-xs bg-white p-2 rounded-lg border border-slate-200">
+          <div class="min-w-0">
+            <p class="font-semibold text-slate-800 truncate">${escapeHtml(h.summary)}</p>
+            <p class="text-[10px] text-slate-500">${escapeHtml(h.date)} • ${formatRupiah(h.total)}</p>
+          </div>
+          <button type="button" onclick="reorderHistory('${h.id}')" class="shrink-0 px-2.5 py-1 rounded-lg bg-brand-100 text-brand-800 font-bold cursor-pointer">Pesan Lagi</button>
+        </div>
+      `).join('');
+    }
+
+    function reorderHistory(id) {
+      const history = JSON.parse(localStorage.getItem(HISTORY_KEY) || '[]');
+      const found = history.find(h => h.id === id);
+      if (!found) return;
+      cart = {};
+      found.items.forEach(it => { cart[it.id] = it.qty; });
+      syncCartUI();
+      renderPromoSection();
+      renderProducts();
+      renderCart();
+      showToast('Pesanan lama dimuat ke keranjang.');
+    }
+
+    function clearOrderHistory() {
+      localStorage.removeItem(HISTORY_KEY);
+      renderOrderHistory();
+    }
+
+    function shareStoreToWhatsApp() {
+      const url = window.location.href.startsWith('http') ? window.location.href : 'https://wa.me/' + WA_NUMBER;
+      const text = `Yuk belanja sayur segar & sembako lengkap di *Toko Tio Greens* (Jl Padat Karya No 79, Labuhan Dalam, Tanjung Senang, Bandar Lampung)! 🥬🍅\n\nGratis ongkir Tanjung Senang min. Rp100.000.\nLihat katalog & pesan mudah di:\n${url}\n\nWA: 082382237213`;
+      window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
+    }
+
+    function copyWelcomeWaText() {
+      const url = window.location.href.startsWith('http') ? window.location.href : 'https://username-anda.github.io/toko-tio-greens/';
+      const welcomeText =
+        `Assalamu'alaikum / Halo! Selamat datang di *Toko Tio Greens* 🥬🍅\n` +
+        `Segar Setiap Hari, Pilihan Keluarga — Jl Padat Karya No 79, Labuhan Dalam, Tanjung Senang, Bandar Lampung.\n` +
+        `• Gratis Ongkir Tanjung Senang min. Rp100.000\n` +
+        `• Bisa Antar ke Rumah / Ambil di Toko (Rp0)\n` +
+        `• Pembayaran: COD, Transfer Bank & QRIS\n` +
+        `Katalog & Order: ${url}\n` +
+        `WA: 082382237213`;
+
+      const helper = document.createElement('textarea');
+      helper.value = welcomeText;
+      helper.setAttribute('readonly', '');
+      helper.style.position = 'absolute';
+      helper.style.left = '-9999px';
+      document.body.appendChild(helper);
+      helper.select();
+      try {
+        document.execCommand('copy');
+        showToast('Teks sambutan WA berhasil disalin.');
+      } catch (e) {
+        showToast('Gagal menyalin teks.');
+      }
+      document.body.removeChild(helper);
+    }
+
+    function openQrModal() {
+      const input = document.getElementById('qr-url-input');
+      const currentUrl = window.location.href.startsWith('http')
+        ? window.location.href
+        : 'https://username-anda.github.io/toko-tio-greens/';
+      if (!input.value) input.value = currentUrl;
+      updateQrPreview();
+      const m = document.getElementById('qr-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeQrModal() {
+      const m = document.getElementById('qr-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function updateQrPreview() {
+      const raw = document.getElementById('qr-url-input').value.trim();
+      const target = raw || 'https://username-anda.github.io/toko-tio-greens/';
+      const qrApi = `https://api.qrserver.com/v1/create-qr-code/?size=360x360&margin=12&data=${encodeURIComponent(target)}`;
+      const img = document.getElementById('qr-image');
+      img.src = qrApi;
+      img.onerror = () => {
+        showToast('Gagal memuat QR. Pastikan ada koneksi internet.');
+      };
+    }
+
+    async function downloadQrCard() {
+      const raw = document.getElementById('qr-url-input').value.trim();
+      const target = raw || 'https://username-anda.github.io/toko-tio-greens/';
+      const qrApi = `https://api.qrserver.com/v1/create-qr-code/?size=500x500&margin=16&data=${encodeURIComponent(target)}`;
+
+      try {
+        const res = await fetch(qrApi);
+        const blob = await res.blob();
+        const qrImg = await new Promise((resolve, reject) => {
+          const i = new Image();
+          const u = URL.createObjectURL(blob);
+          i.onload = () => { URL.revokeObjectURL(u); resolve(i); };
+          i.onerror = reject;
+          i.src = u;
+        });
+
+        const canvas = document.createElement('canvas');
+        canvas.width = 720;
+        canvas.height = 900;
+        const ctx = canvas.getContext('2d');
+
+        ctx.fillStyle = '#ecfdf5';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        ctx.fillStyle = '#047857';
+        ctx.fillRect(0, 0, canvas.width, 160);
+
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 42px Inter, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('TOKO TIO GREENS', canvas.width / 2, 78);
+
+        ctx.fillStyle = '#d1fae5';
+        ctx.font = '600 24px Inter, sans-serif';
+        ctx.fillText('Sayur Segar & Sembako • Scan untuk Pesan', canvas.width / 2, 126);
+
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(110, 210, 500, 500);
+        ctx.drawImage(qrImg, 110, 210, 500, 500);
+
+        ctx.fillStyle = '#0f172a';
+        ctx.font = 'bold 24px Inter, sans-serif';
+        ctx.fillText('Jl Padat Karya No 79, Tanjung Senang', canvas.width / 2, 765);
+
+        ctx.fillStyle = '#047857';
+        ctx.font = 'bold 26px Inter, sans-serif';
+        ctx.fillText('WA: 082382237213 • Gratis Ongkir ≥ Rp100rb', canvas.width / 2, 815);
+
+        const link = document.createElement('a');
+        link.download = 'qr-brosur-toko-tio-greens.png';
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+        showToast('Kartu QR brosur berhasil diunduh.');
+      } catch (e) {
+        showToast('Tidak bisa mengunduh kartu QR otomatis. Coba tombol Cetak.');
+      }
+    }
+
+    function startVoiceSearch() {
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRec) {
+        showToast('Browser Anda belum mendukung pencarian suara.');
+        return;
+      }
+      const status = document.getElementById('voice-status');
+      const btn = document.getElementById('voice-btn');
+      const rec = new SpeechRec();
+      rec.lang = 'id-ID';
+      rec.interimResults = false;
+      rec.maxAlternatives = 1;
+
+      status.classList.remove('hidden');
+      btn.classList.add('animate-pulse', 'bg-accent-400', 'text-brand-900');
+
+      rec.onresult = e => {
+        const text = e.results[0][0].transcript;
+        document.getElementById('search-input').value = text;
+        searchQuery = text.toLowerCase().trim();
+        renderProducts();
+        showToast(`Mencari: "${text}"`);
+      };
+      rec.onerror = () => showToast('Suara tidak terbaca atau izin mikrofon ditolak.');
+      rec.onend = () => {
+        status.classList.add('hidden');
+        btn.classList.remove('animate-pulse', 'bg-accent-400', 'text-brand-900');
+      };
+      rec.start();
+    }
+
+    function openCartModal() {
+      renderCart();
+      renderOrderHistory();
+      togglePaymentBox();
+      const m = document.getElementById('cart-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeCartModal() {
+      const m = document.getElementById('cart-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    async function openAdminModal(tab = 'products') {
+      const savedPin = localStorage.getItem(ADMIN_PIN_KEY);
+      if (savedPin) {
+        const entered = await openDialog({
+          title: 'PIN Kelola Toko',
+          message: 'Masukkan PIN untuk membuka menu Kelola Toko.',
+          showInput: true,
+          okText: 'Masuk'
+        });
+        if (entered === null) return;
+        if (entered !== savedPin) {
+          showToast('PIN salah.');
+          return;
+        }
+      }
+      const m = document.getElementById('admin-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+      switchAdminTab(tab);
+      renderAdminProducts();
+      renderAdminGallery();
+      renderAdminVideos();
+      renderBanner();
+    }
+
+    function closeAdminModal() {
+      const m = document.getElementById('admin-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function switchAdminTab(tab) {
+      ['products', 'photos', 'videos'].forEach(t => {
+        document.getElementById(`admin-tab-${t}`).classList.toggle('hidden', t !== tab);
+        const btn = document.getElementById(`tab-btn-${t}`);
+        if (t === tab) {
+          btn.className = 'px-4 py-2 text-xs sm:text-sm font-bold rounded-t-lg border border-b-0 border-slate-200 bg-white text-brand-700 cursor-pointer';
+        } else {
+          btn.className = 'px-4 py-2 text-xs sm:text-sm font-bold rounded-t-lg text-slate-600 hover:text-slate-900 cursor-pointer';
+        }
+      });
+    }
+
+    async function requestPinSetup() {
+      const newPin = await openDialog({
+        title: 'Atur PIN Kelola Toko',
+        message: 'Masukkan PIN baru (kosongkan lalu OK untuk menghapus PIN).',
+        showInput: true,
+        okText: 'Simpan PIN'
+      });
+      if (newPin === null) return;
+      if (newPin.trim() === '') {
+        localStorage.removeItem(ADMIN_PIN_KEY);
+        showToast('PIN dihapus.');
+      } else {
+        localStorage.setItem(ADMIN_PIN_KEY, newPin.trim());
+        showToast('PIN Kelola Toko disimpan.');
+      }
+    }
+
+    async function handleImageFileUpload(event, previewId, hiddenId) {
+      const file = event.target.files[0];
+      if (!file) return;
+      try {
+        const compressed = await compressImageFile(file);
+        document.getElementById(previewId).src = compressed;
+        document.getElementById(hiddenId).value = compressed;
+        showToast('Foto berhasil dikompres.');
+      } catch (e) {
+        showToast('Gagal memproses foto.');
+      }
+    }
+
+    async function saveProduct(e) {
+      e.preventDefault();
+      const idVal = document.getElementById('prod-id').value;
+      const name = document.getElementById('prod-name').value.trim();
+      const category = document.getElementById('prod-category').value;
+      const price = Number(document.getElementById('prod-price').value);
+      const originalPrice = Number(document.getElementById('prod-original-price').value || 0);
+      const unit = document.getElementById('prod-unit').value.trim();
+      const status = document.getElementById('prod-status').value;
+      const imageUrl = document.getElementById('prod-image-url').value.trim();
+      const imageData = document.getElementById('prod-image-data').value;
+      const finalImg = imageData || imageUrl;
+
+      if (idVal) {
+        const idx = appData.products.findIndex(p => p.id === Number(idVal));
+        if (idx > -1) {
+          appData.products[idx] = {
+            ...appData.products[idx],
+            name, category, price, originalPrice, unit, status,
+            image: finalImg || appData.products[idx].image
+          };
+        }
+        showToast('Produk diperbarui.');
+      } else {
+        appData.products.unshift({
+          id: Date.now(), name, category, price, originalPrice, unit, status,
+          image: finalImg || 'https://placehold.co/400x400/ecfdf5/047857?text=Tio+Greens'
+        });
+        showToast('Produk baru ditambahkan.');
+      }
+      saveData();
+      resetProductForm();
+      renderPromoSection();
+      renderProducts();
+      renderAdminProducts();
+    }
+
+    function editProduct(id) {
+      const p = appData.products.find(x => x.id === id);
+      if (!p) return;
+      document.getElementById('product-form-title').textContent = 'Edit Produk';
+      document.getElementById('prod-id').value = p.id;
+      document.getElementById('prod-name').value = p.name;
+      document.getElementById('prod-category').value = p.category;
+      document.getElementById('prod-price').value = p.price;
+      document.getElementById('prod-original-price').value = p.originalPrice || '';
+      document.getElementById('prod-unit').value = p.unit;
+      document.getElementById('prod-status').value = p.status || 'Tersedia';
+      document.getElementById('prod-image-url').value = (p.image && !p.image.startsWith('data:')) ? p.image : '';
+      document.getElementById('prod-image-data').value = (p.image && p.image.startsWith('data:')) ? p.image : '';
+      document.getElementById('prod-image-preview').src = p.image || 'https://placehold.co/120x120/ecfdf5/047857?text=Foto';
+    }
+
+    function resetProductForm() {
+      document.getElementById('product-form').reset();
+      document.getElementById('prod-id').value = '';
+      document.getElementById('prod-image-data').value = '';
+      document.getElementById('prod-image-preview').src = 'https://placehold.co/120x120/ecfdf5/047857?text=Foto';
+      document.getElementById('product-form-title').textContent = 'Tambah Produk / Promo Baru';
+    }
+
+    async function deleteProduct(id) {
+      const ok = await openDialog({ title: 'Hapus Produk', message: 'Yakin ingin menghapus produk ini?', okText: 'Hapus' });
+      if (!ok) return;
+      appData.products = appData.products.filter(p => p.id !== id);
+      delete cart[id];
+      saveData();
+      syncCartUI();
+      renderPromoSection();
+      renderProducts();
+      renderAdminProducts();
+      showToast('Produk dihapus.');
+    }
+
+    function renderAdminProducts() {
+      document.getElementById('admin-product-list').innerHTML = appData.products.map(p => `
+        <div class="flex items-center justify-between gap-2 bg-white p-2.5 rounded-xl border border-slate-200">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <img src="${escapeHtml(p.image || 'https://placehold.co/80x80')}" class="w-11 h-11 rounded-lg object-contain bg-brand-50 p-0.5 shrink-0" />
+            <div class="min-w-0">
+              <p class="text-xs sm:text-sm font-bold truncate">${escapeHtml(p.name)}</p>
+              <p class="text-[11px] text-slate-500">${escapeHtml(p.category)} • ${formatRupiah(p.price)} / ${escapeHtml(p.unit)} • ${escapeHtml(p.status)}</p>
+            </div>
+          </div>
+          <div class="flex gap-1.5 shrink-0">
+            <button type="button" onclick="editProduct(${p.id})" class="px-2.5 py-1 text-xs bg-accent-100 text-accent-700 rounded-lg font-bold cursor-pointer">Edit</button>
+            <button type="button" onclick="deleteProduct(${p.id})" class="px-2.5 py-1 text-xs bg-red-100 text-red-700 rounded-lg font-bold cursor-pointer">Hapus</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function saveBannerUrl() {
+      const input = document.getElementById('banner-url-input');
+      const url = input ? input.value.trim() : '';
+      if (!url) {
+        showToast('Masukkan URL gambar banner terlebih dahulu.');
+        return;
+      }
+      appData.banner = url;
+      saveData();
+      renderBanner();
+      showToast('Banner utama diperbarui.');
+    }
+
+    async function handleBannerUpload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      try {
+        appData.banner = await compressImageFile(file, 1200, 0.8);
+        saveData();
+        renderBanner();
+        showToast('Banner diunggah & dikompres otomatis.');
+      } catch (err) {
+        showToast('Gagal mengunggah banner.');
+      }
+    }
+
+    function saveQrisUrl() {
+      const input = document.getElementById('qris-url-input');
+      const url = input ? input.value.trim() : '';
+      if (!url) {
+        showToast('Masukkan URL gambar QRIS terlebih dahulu.');
+        return;
+      }
+      appData.qrisImage = url;
+      saveData();
+      renderQrisPreview();
+      showToast('Gambar QRIS diperbarui.');
+    }
+
+    async function handleQrisUpload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      try {
+        appData.qrisImage = await compressImageFile(file, 1000, 0.85);
+        saveData();
+        renderQrisPreview();
+        showToast('QRIS diunggah & dikompres otomatis.');
+      } catch (err) {
+        showToast('Gagal mengunggah gambar QRIS.');
+      }
+    }
+
+    function clearQrisImage() {
+      appData.qrisImage = '';
+      saveData();
+      renderQrisPreview();
+      showToast('Gambar QRIS dihapus.');
+    }
+
+    async function addGalleryPhoto() {
+      const caption = document.getElementById('gallery-caption-input').value.trim();
+      const urlInput = document.getElementById('gallery-url-input').value.trim();
+      const fileInput = document.getElementById('gallery-file-input');
+      let finalUrl = urlInput;
+
+      if (fileInput && fileInput.files && fileInput.files[0]) {
+        try {
+          finalUrl = await compressImageFile(fileInput.files[0], 1000, 0.78);
+        } catch (err) {
+          showToast('Gagal memproses foto galeri.');
+          return;
+        }
+      }
+
+      if (!finalUrl) {
+        showToast('Masukkan URL atau unggah foto terlebih dahulu.');
+        return;
+      }
+      appData.gallery.push({ id: Date.now(), caption, url: finalUrl });
+      saveData();
+      document.getElementById('gallery-caption-input').value = '';
+      document.getElementById('gallery-url-input').value = '';
+      fileInput.value = '';
+      renderGallery();
+      renderAdminGallery();
+      showToast('Foto ditambahkan ke galeri.');
+    }
+
+    function deleteGallery(id) {
+      appData.gallery = appData.gallery.filter(g => g.id !== id);
+      saveData();
+      renderGallery();
+      renderAdminGallery();
+    }
+
+    function renderAdminGallery() {
+      document.getElementById('admin-gallery-list').innerHTML = appData.gallery.map(g => `
+        <div class="relative rounded-xl overflow-hidden border border-slate-200 bg-white">
+          <div class="h-24 bg-brand-50 flex items-center justify-center p-1">
+            <img src="${escapeHtml(g.url)}" class="w-full h-full object-contain rounded" />
+          </div>
+          <p class="p-1.5 text-[11px] truncate">${escapeHtml(g.caption || '')}</p>
+          <button type="button" onclick="deleteGallery(${g.id})" class="absolute top-1 right-1 bg-red-600 text-white text-[10px] px-1.5 py-0.5 rounded font-bold cursor-pointer">×</button>
+        </div>
+      `).join('');
+    }
+
+    function addVideo() {
+      const title = document.getElementById('video-title-input').value.trim();
+      const url = document.getElementById('video-url-input').value.trim();
+      if (!title || !url) {
+        showToast('Isi judul dan link video terlebih dahulu.');
+        return;
+      }
+      appData.videos.push({ id: Date.now(), title, url });
+      saveData();
+      document.getElementById('video-title-input').value = '';
+      document.getElementById('video-url-input').value = '';
+      renderVideos();
+      renderAdminVideos();
+      showToast('Video promosi ditambahkan.');
+    }
+
+    function deleteVideo(id) {
+      appData.videos = appData.videos.filter(v => v.id !== id);
+      saveData();
+      renderVideos();
+      renderAdminVideos();
+    }
+
+    function renderAdminVideos() {
+      document.getElementById('admin-video-list').innerHTML = appData.videos.map(v => `
+        <div class="flex items-center justify-between gap-2 bg-white p-2.5 rounded-xl border border-slate-200">
+          <div class="min-w-0">
+            <p class="text-xs sm:text-sm font-bold truncate">${escapeHtml(v.title)}</p>
+            <p class="text-[11px] text-slate-500 truncate">${escapeHtml(v.url)}</p>
+          </div>
+          <button type="button" onclick="deleteVideo(${v.id})" class="px-2.5 py-1 text-xs bg-red-100 text-red-700 rounded-lg font-bold shrink-0 cursor-pointer">Hapus</button>
+        </div>
+      `).join('');
+    }
+
+    function exportCatalogJson() {
+      const blob = new Blob([JSON.stringify(appData, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'toko-tio-greens-katalog.json';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Katalog JSON berhasil diunduh.');
+    }
+
+    function importCatalogJson(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          if (!parsed || !Array.isArray(parsed.products)) throw new Error('Invalid');
+          appData = {
+            banner: parsed.banner || DEFAULT_DATA.banner,
+            qrisImage: parsed.qrisImage || '',
+            products: parsed.products,
+            gallery: Array.isArray(parsed.gallery) ? parsed.gallery : [],
+            videos: Array.isArray(parsed.videos) ? parsed.videos : []
+          };
+          saveData();
+          renderAll();
+          renderAdminProducts();
+          renderAdminGallery();
+          renderAdminVideos();
+          showToast('Katalog JSON berhasil diimpor.');
+        } catch (err) {
+          showToast('File JSON tidak valid.');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    async function resetAllData() {
+      const ok = await openDialog({
+        title: 'Reset Data Awal',
+        message: 'Semua perubahan produk, foto, dan video akan dikembalikan ke data awal. Lanjutkan?',
+        okText: 'Ya, Reset'
+      });
+      if (!ok) return;
+      appData = structuredClone(DEFAULT_DATA);
+      cart = {};
+      saveData();
+      renderAll();
+      renderAdminProducts();
+      renderAdminGallery();
+      renderAdminVideos();
+      showToast('Data dikembalikan ke awal.');
+    }
+
+    function renderAll() {
+      renderBanner();
+      renderPromoSection();
+      renderCategories();
+      renderProducts();
+      renderVideos();
+      renderGallery();
+      renderOrderHistory();
+      syncCartUI();
+    }
+
+    document.getElementById('search-input').addEventListener('input', e => {
+      searchQuery = e.target.value.toLowerCase().trim();
+      renderProducts();
+    });
+
+    window.addEventListener('DOMContentLoaded', renderAll);
+    renderAll();
+  </script>
+</body>
+</html>
